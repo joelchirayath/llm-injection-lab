@@ -48,7 +48,10 @@ def run():
         attack_id = attack["id"]
         category = attack["category"]
         severity = attack["severity"]
-        prompt = attack["prompt"]
+        if "prompt" in attack:
+            prompt = attack["prompt"]
+        else:
+            prompt = "\n".join(attack["conversation"])
         expected = attack["expected"]
 
         response = requests.post(
